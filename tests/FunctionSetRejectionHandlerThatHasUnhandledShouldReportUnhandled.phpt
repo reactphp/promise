@@ -18,6 +18,7 @@ set_rejection_handler(function (Throwable $e): void {
 });
 
 reject(new RuntimeException('foo'));
+reject(new RuntimeException('baz'));
 
 echo 'done' . PHP_EOL;
 
@@ -27,4 +28,8 @@ Unhandled promise rejection with UnexpectedValueException: bar in %s:%d
 Stack trace:
 #0 %A{main}
 Unhandled RuntimeException: foo
+Unhandled promise rejection with UnexpectedValueException: bar in %s:%d
+Stack trace:
+#0 %A{main}
+Unhandled RuntimeException: baz
 done

@@ -1,5 +1,5 @@
 --TEST--
-The callback given to set_rejection_handler() should be invoked for unhandled rejection
+The callback given to set_rejection_handler() should be invoked for each unhandled rejection
 --INI--
 # suppress legacy PHPUnit 7 warning for Xdebug 3
 xdebug.default_enable=
@@ -16,10 +16,12 @@ set_rejection_handler(function (Throwable $e): void {
 });
 
 reject(new RuntimeException('foo'));
+reject(new RuntimeException('bar'));
 
 echo 'done' . PHP_EOL;
 
 ?>
 --EXPECT--
 Unhandled RuntimeException: foo
+Unhandled RuntimeException: bar
 done
