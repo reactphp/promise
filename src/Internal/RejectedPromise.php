@@ -45,6 +45,7 @@ final class RejectedPromise implements PromiseInterface
 
         try {
             $handler($this->reason);
+            set_rejection_handler($handler);
         } catch (\Throwable $e) {
             \preg_match('/^([^:\s]++)(.*+)$/sm', (string) $e, $match);
             \assert(isset($match[1], $match[2]));
