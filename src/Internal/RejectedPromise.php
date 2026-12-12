@@ -52,6 +52,14 @@ final class RejectedPromise implements PromiseInterface
 
             \error_log($message);
             exit(255);
+        } finally {
+            // The handler is unset while it runs so that unhandled
+            // rejections triggered by the handler itself do not recurse
+            // into it. Restore it afterwards so it also applies to later
+            // unhandled rejections, unless the handler installed a new
+            // rejection handler of its own in the meantime.
+            $current = set_rejection_handler(null);
+            set_rejection_handler($current ?? $handler);
         }
     }
 
